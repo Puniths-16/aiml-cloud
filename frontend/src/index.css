@@ -1,0 +1,197 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+:root {
+  --bg-canvas:       #020305;
+  --surface-1:       #080A0F;
+  --surface-2:       #0E1118;
+  --surface-3:       #161B26;
+
+  --accent:          #38BDF8;
+  --accent-strong:   #0EA5E9;
+  --emerald:         #34D399;
+  --amber:           #F59E0B;
+  --rose:            #F43F5E;
+
+  --text-primary:    #FAFAFA;
+  --text-secondary:  #D4D4D8;
+  --text-muted:      #8E95A5;
+
+  --hairline:        rgba(255, 255, 255, 0.08);
+  --hairline-hover:  rgba(255, 255, 255, 0.18);
+  --ease-out:        cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Legacy aliases preserved for sub-components */
+  --black:           var(--bg-canvas);
+  --surface-0:       #05070B;
+  --cyan:            var(--accent);
+  --cyan-border:     rgba(56, 189, 248, 0.28);
+  --emerald-border:  rgba(52, 211, 153, 0.28);
+  --amber-border:    rgba(245, 158, 11, 0.28);
+  --rose-border:     rgba(244, 63, 94, 0.28);
+  --violet-border:   rgba(129, 140, 248, 0.28);
+  --border:          var(--hairline);
+  --font-body:       var(--font-sans);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-canvas);
+  color-scheme: dark;
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.6;
+  overflow-x: hidden;
+  letter-spacing: -0.005em;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.text-platinum {
+  background: linear-gradient(180deg, #FFFFFF 0%, #D4D4D8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Custom precision scrollbars */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.14); border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.32); }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* Architectural Carbon Surfaces (Pure neutral obsidian, fine top specular sheen) */
+.panel {
+  background: linear-gradient(180deg, rgba(16, 19, 27, 0.9) 0%, rgba(8, 10, 15, 0.96) 100%);
+  border: 1px solid var(--hairline);
+  border-radius: 0.75rem;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.panel-elevated {
+  background: linear-gradient(180deg, rgba(22, 26, 36, 0.94) 0%, rgba(12, 15, 22, 0.98) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  border-radius: 0.75rem;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+
+/* Code & mathematical formula containers */
+.code-block {
+  background-color: #05070B;
+  border: 1px solid var(--hairline);
+  border-radius: 0.5rem;
+  padding: 0.9rem 1.05rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  line-height: 1.7;
+  color: var(--text-secondary);
+  overflow-x: auto;
+}
+
+/* Precision Data Tables */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.data-table thead tr {
+  background-color: rgba(255, 255, 255, 0.02);
+  border-bottom: 1px solid var(--hairline);
+}
+.data-table thead th {
+  padding: 0.95rem 1.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  font-weight: 500;
+  color: var(--text-muted);
+  text-align: left;
+  white-space: nowrap;
+}
+.data-table thead th.r {
+  text-align: right;
+}
+.data-table tbody tr {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  transition: background-color 150ms var(--ease-out);
+}
+.data-table tbody tr:last-child {
+  border-bottom: none;
+}
+.data-table tbody tr:hover {
+  background-color: rgba(255, 255, 255, 0.022);
+}
+.data-table tbody td {
+  padding: 1rem 1.35rem;
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+}
+.data-table tbody td.r {
+  text-align: right;
+}
+
+/* Calibrated Range Sliders */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 99px;
+  outline: none;
+  cursor: pointer;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  border: 2px solid #020305;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.45);
+  cursor: pointer;
+  transition: transform 150ms var(--ease-out);
+}
+input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.18);
+}
+
+/* Reduced motion compliance */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

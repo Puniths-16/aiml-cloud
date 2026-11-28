@@ -1,0 +1,5 @@
+{
+  "name": "AEROMIND-DL",
+  "description": "Cloud-Edge Deep Reinforcement Learning Multi-Drone Swarm Framework with 3D digital twin simulation, MAPPO neural testbench, and benchmark telemetry.",
+  "requestFramePermissions": []
+}
